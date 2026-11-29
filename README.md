@@ -1,74 +1,68 @@
-<img src="assets/header.svg" width="100%" alt="Sri Sai Hemanth Bollepalli — medical AI and trustworthy machine learning. Master of AI, UTS Sydney. MICCAI 2026 BraTS-METS accepted. Open to PhD positions." />
+# Sri Sai Hemanth Bollepalli
 
-<img src="assets/highlights.svg" width="100%" alt="0.715 TC lesion-wise Dice on BraTS-METS 2026 hidden test; 2.7x resection cavity Dice gain; 0.912 external AUROC on B3DB; 0.88 macro AUC on knee MRI across 12 findings." />
+Master of Artificial Intelligence, University of Technology Sydney
+Medical image analysis · validation under distribution shift · uncertainty quantification
 
-A model that scores 0.95 on a held-out split has told you almost nothing. It may have learned the pathology. It may have learned the scanner, the hospital, the referral pattern, or the fact that sicker patients get imaged on a different machine.
-
-Most of my work is that second question: **did it learn the thing, or a shortcut that correlates with the thing?** External validation on other hospitals' data, attribution maps tested for faithfulness, occlusion and counterfactual edits, and a baseline simple enough to beat. When the honest answer is "the shortcut wins," that becomes the finding.
-
-<img src="assets/pipeline.svg" width="100%" alt="Pipeline: data from brain and knee MRI, molecular graphs and radiology reports; prepare with resampling, patient-grouped splits and leakage checks; model with CNNs, transformers, GNNs and LLMs; validate with k-fold, five seeds, hidden and external tests, ablations and error analysis; then a trust layer of calibration, conformal prediction, uncertainty and applicability domain." />
-
-## Selected work
-
-| Project | Result |
-|:--|:--|
-| **[BraTS-METS 2026](https://github.com/sshemanth/brats2026)**<br/><sub>Resection cavity segmentation</sub> | Region-aware Residual Encoder nnU-Net v2, asymmetric Tversky–BCE loss, five-fold ensembling. Cavity Dice **0.46 → 0.58** · instance F1 **0.24 → 0.59** · HD95 **−36%** on the official validation platform. [Paper (MICCAI 2026)](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html) |
-| **[brats-mets-primus-rc](https://github.com/sshemanth/brats-mets-primus-rc)**<br/><sub>Cavity-focused sampling</sub> | Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN. Cavity Dice **0.18 → 0.50** · lesion F1 **0.80** · bootstrap CI on the gain 0.005–0.065 |
-| **[knee-mri-weak-supervision](https://github.com/sshemanth/knee-mri-weak-supervision)**<br/><sub>Labels without expert annotation</sub> | Three report labellers score free-text radiology reports in six languages, fused into soft labels for a 2.5D ConvNeXt. **0.880** macro AUC on the hidden test set · **0.863** on 58 expert-labelled studies |
-| **[af-ecg-xai](https://github.com/sshemanth/af-ecg-xai)**<br/><sub>Does the model read the atrium?</sub> | AF detection trained on PTB-XL, tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion and counterfactual edits, against a model that sees **only RR intervals** |
-| **[trust-admet](https://github.com/sshemanth/trust-admet)**<br/><sub>Trust-aware molecular prediction</sub> | Six model families with calibration, applicability domain, conformal prediction and uncertainty. External AUROC **> 0.91** after removing 1,325 train-overlap molecules. [Zenodo](https://doi.org/10.5281/zenodo.20997792) |
-| **[multimodal-lesion-diagnosis](https://github.com/sshemanth/multimodal-lesion-diagnosis)**<br/><sub>Rare-class skin lesion diagnosis</sub> | Dual-image and metadata fusion for MILK10k with rare-class oversampling and masked-label loss. **0.515** official score — higher local OOF scores did not survive domain shift, which is the written finding |
-
-## Under the hood
-
-**Weak supervision — 12 knee findings with no expert image labels**<br/>Reports in six languages, three independent labellers, soft-label fusion. The 58 expert-labelled studies are never trained on; they pick the epoch.
-
-<img src="assets/knee-pipeline.svg" width="100%" alt="Knee MRI pipeline: radiology reports through regex, MedGemma-4B and Qwen 27B labellers, fused into soft labels, supervising a 2.5D ConvNeXt that outputs 12 scores. 0.880 macro AUC." />
-
-**Trust profiles — every prediction ships with more than a score**<br/>Calibration, applicability domain, uncertainty and explainability are model outputs, not a discussion section.
-
-<img src="assets/trust-framework.svg" width="100%" alt="TRUST-ADMET framework: molecules through fingerprints, graphs and SMILES tokens into six model families, then a trust layer of calibration, applicability domain, uncertainty and explainability, delivered as CLI, REST API, Gradio, Docker and a Zenodo DOI." />
-
-**Resection cavities — where a segmentation model quietly fails**<br/>Small, low-contrast, often absent. Region-aware loss plus cavity-weighted sampling, measured lesion-by-lesion rather than by voxel average.
-
-<img src="assets/primus-rc.svg" width="100%" alt="Resection cavity Dice by method: standard nnU-Net 0.184 versus Primus with RC-focused sampling 0.495. Whole tumour, tumour core and enhancing tumour shown alongside for context." />
-
-## How I work
-
-- **Report the number that survived, not the one that flattered.** Local out-of-fold scores that collapse on a hidden test set are written up as the finding, not quietly dropped.
-- **External data is never used for training or tuning.** Thresholds and seeds are locked before the test set is touched, and each evaluation is fingerprinted with a SHA-256 hash of the model files.
-- **Leakage gets checked, not assumed.** Patient-grouped splits, longitudinal checks and train-overlap removal are part of the pipeline, not a footnote.
-- **Negative results stay in.** The ECG work exists because a high AUROC does not tell you the model looked at the right thing.
-
-## Timeline
-
-<img src="assets/timeline.svg" width="100%" alt="Timeline as a git log: now — lesion-level conformal guarantees and AF detection from 12-lead ECG; 2026 — Master of AI at UTS, Primus RC work, BraTS-METS paper accepted, TRUST-ADMET on Zenodo, knee MRI; 2025 — start Master of AI; 2024 — B.Tech, JNTU Kakinada." />
-
-<img src="assets/github-stats.svg" width="100%" alt="GitHub activity over the last 12 months: contributions, commits, public repositories and active days, with a weekly contribution chart and language breakdown." />
-
-## Reuse
-
-From repositories with an open licence.
-
-| What | Where |
-|---|---|
-| nnU-Net v2 trainer with the region-aware Tversky + BCE loss | [`nnUNetTrainerCoreCavityV3ResEncL.py`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/nnunet_trainers/nnUNetTrainerCoreCavityV3ResEncL.py) |
-| Primus V3-S trainer that oversamples cavity patches | [`nnUNetTrainerPrimusV3S_RegionAwareRC.py`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/nnunet_trainers/nnUNetTrainerPrimusV3S_RegionAwareRC.py) |
-| Five-fold BraTS-METS splits grouped by patient | [`splits_final_grouped.json`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/results/fold0/splits_final_grouped.json) |
-| Knee report labeller, six languages, negation handling | [`regex_labeler.py`](https://github.com/sshemanth/knee-mri-weak-supervision/blob/main/labelling/regex_labeler.py) |
-| Applicability domain, conformal and uncertainty modules | [`trust_admet/trust`](https://github.com/sshemanth/trust-admet/tree/main/src/trust_admet/trust) |
-
-## Elsewhere
-
-[ciphersuite](https://github.com/sshemanth/ciphersuite) — commitment CRM with a tamper-evident promise ledger and an offline proof verifier ·
-[tallyx](https://github.com/sshemanth/tallyx) — clean-room double-entry accounting and GST engine ·
-[my-portfolio](https://github.com/sshemanth/my-portfolio) — the site ·
-[abalone-age-classification](https://github.com/sshemanth/abalone-age-classification) — neuro-fuzzy vs boosting vs stacking ·
-[metal-surface-defect-detection](https://github.com/sshemanth/metal-surface-defect-detection) — YOLOv8 industrial inspection ·
-[chat-analyzer](https://github.com/sshemanth/chat-analyzer) — chat statistics and sentiment
+[ORCID](https://orcid.org/0009-0009-8684-6763) · [Email](mailto:sshemanthofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sshemanth/) · [Portfolio](https://sshemanth.github.io/my-portfolio/)
 
 ---
 
-<sub>Python · PyTorch · nnU-Net v2 · MONAI · timm · scikit-learn · RDKit · TypeScript · React · Docker · Weights & Biases</sub>
+## Research interests
 
-<sub>[Portfolio](https://sshemanth.github.io/my-portfolio/) · [ORCID](https://orcid.org/0009-0009-8684-6763) · [sshemanthofficial@gmail.com](mailto:sshemanthofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sshemanth/)</sub>
+Medical image segmentation and detection; weak supervision from clinical text; robustness and validation of machine learning under distribution shift; uncertainty quantification, calibration and conformal prediction; explainability tested for faithfulness rather than assumed.
+
+The question running through most of this work is narrow. When a model performs well on held-out data, has it learned the pathology, or a correlate of the pathology — the scanner, the hospital, the referral pattern, the fact that sicker patients are imaged on a different machine? Each project below is an attempt to answer that for one task, using external validation, attribution testing and deliberately strong simple baselines. Where the honest answer is that a shortcut wins, that is reported as the finding.
+
+## Publications
+
+1. **Bollepalli, S. S. H.** (2026). Region-Aware Residual Encoder nnU-Net for Multi-Region Brain Metastasis Segmentation. In *Medical Image Computing and Computer Assisted Intervention — MICCAI 2026 Workshops and Challenges*, Lecture Notes in Computer Science, vol. 17253. Springer Nature Switzerland.
+   [[Paper]](https://papers.miccai.org/miccai-2026-sat/paper/BraTS_METS_008.pdf) · [[Abstract]](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html)
+
+## Software and data
+
+1. **Bollepalli, S. S. H.** (2026). *TRUST-ADMET* (v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20997792
+
+## Research projects
+
+**Region-aware segmentation of brain metastases** — BraTS-METS 2026
+Postoperative resection cavities are small, low-contrast, morphologically heterogeneous and underrepresented in the training data, and a standard nnU-Net delineates them poorly. I implemented a region-aware framework in nnU-Net v2 with a Residual Encoder backbone and an asymmetric Tversky–Binary Cross-Entropy objective predicting whole tumour, tumour core, enhancing tumour and resection cavity jointly, then averaged five independently trained folds in probability space before applying region-specific thresholds, logical consistency rules and connected-component filtering. Evaluated on the official BraTS 2026 validation platform, resection cavity instance F1 rose from 0.238 to 0.586, lesion-wise Dice from 0.459 to 0.578, and HD95 fell from 137.59 mm to 88.10 mm, with smaller gains on the other three regions. [Paper](https://papers.miccai.org/miccai-2026-sat/paper/BraTS_METS_008.pdf) · [Code](https://github.com/sshemanth/brats2026)
+
+**Cavity-focused sampling with a transformer backbone** — brats-mets-primus-rc
+A complementary approach to the same failure: instead of changing the loss, change what the model sees. A Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN in probability space. Resection cavity Dice rose from 0.184 to 0.495 and lesion F1 reached 0.80. A patient-level bootstrap gives a 95% interval of 0.005–0.065 on the gain, which is wide enough to be worth stating rather than hiding. [Code](https://github.com/sshemanth/brats-mets-primus-rc)
+
+**Knee MRI findings without expert image labels** — knee-mri-weak-supervision
+Twelve findings, no expert-labelled training images. Three independent labellers — a rule-based parser with negation handling, MedGemma-4B and Qwen 27B — score free-text radiology reports in six languages, and their outputs are fused into soft labels supervising a 2.5D ConvNeXt with one attention map per finding. The 58 expert-labelled studies are never trained on; they select the epoch. Macro AUC reached 0.880 on the hidden test set and 0.863 on the expert-labelled set. [Code](https://github.com/sshemanth/knee-mri-weak-supervision)
+
+**Does an ECG model read the atrium?** — af-ecg-xai
+Atrial fibrillation detection trained on PTB-XL and tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion analysis and counterfactual edits, evaluated against a model that sees only RR intervals. The point is not the AUROC; it is whether the attribution localises to atrial activity or to rhythm regularity that a two-number baseline already captures. [Code](https://github.com/sshemanth/af-ecg-xai)
+
+**Trust-aware molecular property prediction** — TRUST-ADMET
+Six model families over fingerprints, graphs and SMILES tokens, with calibration, applicability domain, conformal prediction and uncertainty as model outputs rather than a discussion section. External AUROC exceeds 0.91 after removing 1,325 molecules overlapping the training set. Released as a CLI, FastAPI service and Gradio interface. [Code](https://github.com/sshemanth/trust-admet) · [DOI](https://doi.org/10.5281/zenodo.20997792)
+
+**Rare-class skin lesion diagnosis under domain shift** — multimodal-lesion-diagnosis
+Dual-image and metadata fusion for MILK10k with rare-class oversampling and a masked-label loss. Official score 0.515. Local out-of-fold estimates were considerably higher and did not survive the shift to the official test distribution; that gap is the written finding rather than an omission. [Code](https://github.com/sshemanth/multimodal-lesion-diagnosis)
+
+## Code and data availability
+
+From repositories with an open licence:
+
+- nnU-Net v2 trainer implementing the region-aware Tversky + BCE objective — [`nnUNetTrainerCoreCavityV3ResEncL.py`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/nnunet_trainers/nnUNetTrainerCoreCavityV3ResEncL.py)
+- Primus V3-S trainer with cavity-weighted patch oversampling — [`nnUNetTrainerPrimusV3S_RegionAwareRC.py`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/nnunet_trainers/nnUNetTrainerPrimusV3S_RegionAwareRC.py)
+- Five-fold BraTS-METS splits grouped by patient, with no patient in both training and validation — [`splits_final_grouped.json`](https://github.com/sshemanth/brats-mets-primus-rc/blob/main/results/fold0/splits_final_grouped.json)
+- Rule-based knee MRI report labeller, six languages, with negation handling — [`regex_labeler.py`](https://github.com/sshemanth/knee-mri-weak-supervision/blob/main/labelling/regex_labeler.py)
+- Applicability domain, conformal prediction and uncertainty modules — [`trust_admet/trust`](https://github.com/sshemanth/trust-admet/tree/main/src/trust_admet/trust)
+
+## Education
+
+**Master of Artificial Intelligence** — University of Technology Sydney, 2025–present
+**B.Tech** — JNTU Kakinada, 2024
+
+## Method notes
+
+- External test data is never used for training, threshold selection or model selection. Thresholds and seeds are fixed before the test set is touched, and each evaluation is fingerprinted with a SHA-256 hash of the model files.
+- Splits are grouped by patient, with longitudinal checks and explicit train-overlap removal where the data permit it.
+- Every result is reported against a baseline simple enough to beat, and negative results are retained.
+
+---
+
+<sub>Python · PyTorch · nnU-Net v2 · MONAI · timm · scikit-learn · RDKit · Docker · Weights & Biases</sub>

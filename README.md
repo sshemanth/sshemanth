@@ -28,18 +28,22 @@ The question running through most of this work is narrow. When a model performs 
 Postoperative resection cavities are small, low-contrast, morphologically heterogeneous and underrepresented in the training data, and a standard nnU-Net delineates them poorly. I implemented a region-aware framework in nnU-Net v2 with a Residual Encoder backbone and an asymmetric Tversky–Binary Cross-Entropy objective predicting whole tumour, tumour core, enhancing tumour and resection cavity jointly, then averaged five independently trained folds in probability space before applying region-specific thresholds, logical consistency rules and connected-component filtering. Evaluated on the official BraTS 2026 validation platform, resection cavity instance F1 rose from 0.238 to 0.586, lesion-wise Dice from 0.459 to 0.578, and HD95 fell from 137.59 mm to 88.10 mm, with smaller gains on the other three regions. [Paper](https://papers.miccai.org/miccai-2026-sat/paper/BraTS_METS_008.pdf) · [Code](https://github.com/sshemanth/brats2026)
 
 **Cavity-focused sampling with a transformer backbone** — brats-mets-primus-rc
+<br/>
 A complementary approach to the same failure: instead of changing the loss, change what the model sees. A Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN in probability space. Resection cavity Dice rose from 0.184 to 0.495 and lesion F1 reached 0.80. A patient-level bootstrap gives a 95% interval of 0.005–0.065 on the gain, which is wide enough to be worth stating rather than hiding. [Code](https://github.com/sshemanth/brats-mets-primus-rc)
 
 **Knee MRI findings without expert image labels** — knee-mri-weak-supervision
+<br/>
 Twelve findings, no expert-labelled training images. Three independent labellers — a rule-based parser with negation handling, MedGemma-4B and Qwen 27B — score free-text radiology reports in six languages, and their outputs are fused into soft labels supervising a 2.5D ConvNeXt with one attention map per finding. The 58 expert-labelled studies are never trained on; they select the epoch. Macro AUC reached 0.880 on the hidden test set and 0.863 on the expert-labelled set. [Code](https://github.com/sshemanth/knee-mri-weak-supervision)
 
 **Does an ECG model read the atrium?** — af-ecg-xai
+<br/>
 Atrial fibrillation detection trained on PTB-XL and tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion analysis and counterfactual edits, evaluated against a model that sees only RR intervals. The point is not the AUROC; it is whether the attribution localises to atrial activity or to rhythm regularity that a two-number baseline already captures. [Code](https://github.com/sshemanth/af-ecg-xai)
 
 **Trust-aware molecular property prediction** — TRUST-ADMET
 Six model families over fingerprints, graphs and SMILES tokens, with calibration, applicability domain, conformal prediction and uncertainty as model outputs rather than a discussion section. External AUROC exceeds 0.91 after removing 1,325 molecules overlapping the training set. Released as a CLI, FastAPI service and Gradio interface. [Code](https://github.com/sshemanth/trust-admet) · [DOI](https://doi.org/10.5281/zenodo.20997792)
 
 **Rare-class skin lesion diagnosis under domain shift** — multimodal-lesion-diagnosis
+<br/>
 Dual-image and metadata fusion for MILK10k with rare-class oversampling and a masked-label loss. Official score 0.515. Local out-of-fold estimates were considerably higher and did not survive the shift to the official test distribution; that gap is the written finding rather than an omission. [Code](https://github.com/sshemanth/multimodal-lesion-diagnosis)
 
 ## Code and data availability

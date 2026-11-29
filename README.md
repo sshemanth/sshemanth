@@ -4,7 +4,7 @@
 
 I build segmentation and detection models for clinical imaging, then try to break them. External validation across hospitals, attribution maps, occlusion and counterfactual tests: the question I keep asking is whether a model learned the pathology or a shortcut that happens to correlate with it. One paper at MICCAI 2026. Open to PhD positions.
 
-[Portfolio](https://sshemanth.github.io/my-portfolio/) · [Email](mailto:sshemanthofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sshemanth/)
+[Portfolio](https://sshemanth.github.io/my-portfolio/) · [ORCID](https://orcid.org/0009-0009-8684-6763) · [Email](mailto:sshemanthofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sshemanth/)
 
 ---
 

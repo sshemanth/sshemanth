@@ -10,35 +10,26 @@ Most of my work is that second question: **did it learn the thing, or a shortcut
 
 ## Selected work
 
-#### [BraTS-METS 2026](https://github.com/sshemanth/brats2026) · resection cavity segmentation
-Region-aware Residual Encoder nnU-Net v2 with an asymmetric Tversky–BCE loss and five-fold ensembling. Cavity Dice **0.46 → 0.58**, instance F1 **0.24 → 0.59**, HD95 **−36%** on the official validation platform. [Paper (MICCAI 2026)](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html)
-
-#### [brats-mets-primus-rc](https://github.com/sshemanth/brats-mets-primus-rc) · cavity-focused sampling
-Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN in probability space. Cavity Dice **0.18 → 0.50**, lesion F1 **0.80**, bootstrap CI on the gain 0.005–0.065.
-
-#### [knee-mri-weak-supervision](https://github.com/sshemanth/knee-mri-weak-supervision) · labels without expert annotation
-Three report labellers score free-text radiology reports in six languages, fused into soft labels for a 2.5D ConvNeXt with per-finding attention. **0.880** macro AUC on the hidden test set, **0.863** on 58 expert-labelled studies.
-
-#### [af-ecg-xai](https://github.com/sshemanth/af-ecg-xai) · does the model read the atrium?
-AF detection trained on PTB-XL, tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion and counterfactual edits, against a model that sees **only RR intervals**.
-
-#### [trust-admet](https://github.com/sshemanth/trust-admet) · trust-aware molecular prediction
-Six model families with calibration, applicability domain, conformal prediction and uncertainty, served as CLI, FastAPI and Gradio. External AUROC **> 0.91** after removing 1,325 train-overlap molecules. [Zenodo](https://doi.org/10.5281/zenodo.20997792)
-
-#### [multimodal-lesion-diagnosis](https://github.com/sshemanth/multimodal-lesion-diagnosis) · rare-class skin lesion diagnosis
-Dual-image and metadata fusion for MILK10k with rare-class oversampling and masked-label loss. **0.515** official score. Higher local OOF scores did not survive domain shift, which is the written finding.
+| Project | Result |
+|:--|:--|
+| **[BraTS-METS 2026](https://github.com/sshemanth/brats2026)**<br/><sub>Resection cavity segmentation</sub> | Region-aware Residual Encoder nnU-Net v2, asymmetric Tversky–BCE loss, five-fold ensembling. Cavity Dice **0.46 → 0.58** · instance F1 **0.24 → 0.59** · HD95 **−36%** on the official validation platform. [Paper (MICCAI 2026)](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html) |
+| **[brats-mets-primus-rc](https://github.com/sshemanth/brats-mets-primus-rc)**<br/><sub>Cavity-focused sampling</sub> | Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN. Cavity Dice **0.18 → 0.50** · lesion F1 **0.80** · bootstrap CI on the gain 0.005–0.065 |
+| **[knee-mri-weak-supervision](https://github.com/sshemanth/knee-mri-weak-supervision)**<br/><sub>Labels without expert annotation</sub> | Three report labellers score free-text radiology reports in six languages, fused into soft labels for a 2.5D ConvNeXt. **0.880** macro AUC on the hidden test set · **0.863** on 58 expert-labelled studies |
+| **[af-ecg-xai](https://github.com/sshemanth/af-ecg-xai)**<br/><sub>Does the model read the atrium?</sub> | AF detection trained on PTB-XL, tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion and counterfactual edits, against a model that sees **only RR intervals** |
+| **[trust-admet](https://github.com/sshemanth/trust-admet)**<br/><sub>Trust-aware molecular prediction</sub> | Six model families with calibration, applicability domain, conformal prediction and uncertainty. External AUROC **> 0.91** after removing 1,325 train-overlap molecules. [Zenodo](https://doi.org/10.5281/zenodo.20997792) |
+| **[multimodal-lesion-diagnosis](https://github.com/sshemanth/multimodal-lesion-diagnosis)**<br/><sub>Rare-class skin lesion diagnosis</sub> | Dual-image and metadata fusion for MILK10k with rare-class oversampling and masked-label loss. **0.515** official score — higher local OOF scores did not survive domain shift, which is the written finding |
 
 ## Under the hood
 
-**Weak supervision — 12 knee findings with no expert image labels.** Reports in six languages, three independent labellers, soft-label fusion. The 58 expert-labelled studies are never trained on; they pick the epoch.
+**Weak supervision — 12 knee findings with no expert image labels**<br/>Reports in six languages, three independent labellers, soft-label fusion. The 58 expert-labelled studies are never trained on; they pick the epoch.
 
 <img src="assets/knee-pipeline.svg" width="100%" alt="Knee MRI pipeline: radiology reports through regex, MedGemma-4B and Qwen 27B labellers, fused into soft labels, supervising a 2.5D ConvNeXt that outputs 12 scores. 0.880 macro AUC." />
 
-**Trust profiles — every prediction ships with more than a score.** Calibration, applicability domain, uncertainty and explainability are model outputs, not a discussion section.
+**Trust profiles — every prediction ships with more than a score**<br/>Calibration, applicability domain, uncertainty and explainability are model outputs, not a discussion section.
 
 <img src="assets/trust-framework.svg" width="100%" alt="TRUST-ADMET framework: molecules through fingerprints, graphs and SMILES tokens into six model families, then a trust layer of calibration, applicability domain, uncertainty and explainability, delivered as CLI, REST API, Gradio, Docker and a Zenodo DOI." />
 
-**Resection cavities — where a segmentation model quietly fails.** Small, low-contrast, often absent. Region-aware loss plus cavity-weighted sampling, measured lesion-by-lesion rather than by voxel average.
+**Resection cavities — where a segmentation model quietly fails**<br/>Small, low-contrast, often absent. Region-aware loss plus cavity-weighted sampling, measured lesion-by-lesion rather than by voxel average.
 
 <img src="assets/primus-rc.svg" width="100%" alt="Resection cavity Dice by method: standard nnU-Net 0.184 versus Primus with RC-focused sampling 0.495. Whole tumour, tumour core and enhancing tumour shown alongside for context." />
 

@@ -10,29 +10,23 @@ Most of my work is that second question: **did it learn the thing, or a shortcut
 
 ## Selected work
 
-**[BraTS-METS 2026](https://github.com/sshemanth/brats2026)** · resection cavity segmentation
-Region-aware Residual Encoder nnU-Net v2, asymmetric Tversky–BCE loss, five-fold ensembling.
-Cavity Dice **0.46 → 0.58** · instance F1 **0.24 → 0.59** · HD95 **−36%** on the official validation platform.
-[Paper (MICCAI 2026)](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html)
+#### [BraTS-METS 2026](https://github.com/sshemanth/brats2026) · resection cavity segmentation
+Region-aware Residual Encoder nnU-Net v2 with an asymmetric Tversky–BCE loss and five-fold ensembling. Cavity Dice **0.46 → 0.58**, instance F1 **0.24 → 0.59**, HD95 **−36%** on the official validation platform. [Paper (MICCAI 2026)](https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html)
 
-**[brats-mets-primus-rc](https://github.com/sshemanth/brats-mets-primus-rc)** · cavity-focused sampling
-Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN.
-Cavity Dice **0.18 → 0.50** · lesion F1 **0.80** · bootstrap CI on the gain 0.005–0.065.
+#### [brats-mets-primus-rc](https://github.com/sshemanth/brats-mets-primus-rc) · cavity-focused sampling
+Primus V3-S transformer with cavity-weighted patch sampling, ensembled with the CNN in probability space. Cavity Dice **0.18 → 0.50**, lesion F1 **0.80**, bootstrap CI on the gain 0.005–0.065.
 
-**[knee-mri-weak-supervision](https://github.com/sshemanth/knee-mri-weak-supervision)** · labels without expert annotation
-Three report labellers score free-text radiology reports in six languages, fused into soft labels for a 2.5D ConvNeXt with per-finding attention.
-**0.880** macro AUC on the hidden test set · **0.863** on 58 expert-labelled studies.
+#### [knee-mri-weak-supervision](https://github.com/sshemanth/knee-mri-weak-supervision) · labels without expert annotation
+Three report labellers score free-text radiology reports in six languages, fused into soft labels for a 2.5D ConvNeXt with per-finding attention. **0.880** macro AUC on the hidden test set, **0.863** on 58 expert-labelled studies.
 
-**[af-ecg-xai](https://github.com/sshemanth/af-ecg-xai)** · does the model read the atrium?
+#### [af-ecg-xai](https://github.com/sshemanth/af-ecg-xai) · does the model read the atrium?
 AF detection trained on PTB-XL, tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion and counterfactual edits, against a model that sees **only RR intervals**.
 
-**[trust-admet](https://github.com/sshemanth/trust-admet)** · trust-aware molecular prediction
-Six model families with calibration, applicability domain, conformal prediction and uncertainty. Served as CLI, FastAPI and Gradio.
-External AUROC **> 0.91** after removing 1,325 train-overlap molecules. [Zenodo](https://doi.org/10.5281/zenodo.20997792)
+#### [trust-admet](https://github.com/sshemanth/trust-admet) · trust-aware molecular prediction
+Six model families with calibration, applicability domain, conformal prediction and uncertainty, served as CLI, FastAPI and Gradio. External AUROC **> 0.91** after removing 1,325 train-overlap molecules. [Zenodo](https://doi.org/10.5281/zenodo.20997792)
 
-**[multimodal-lesion-diagnosis](https://github.com/sshemanth/multimodal-lesion-diagnosis)** · rare-class skin lesion diagnosis
-Dual-image and metadata fusion for MILK10k with rare-class oversampling and masked-label loss.
-**0.515** official score. Higher local OOF scores did not survive domain shift, which is the written finding.
+#### [multimodal-lesion-diagnosis](https://github.com/sshemanth/multimodal-lesion-diagnosis) · rare-class skin lesion diagnosis
+Dual-image and metadata fusion for MILK10k with rare-class oversampling and masked-label loss. **0.515** official score. Higher local OOF scores did not survive domain shift, which is the written finding.
 
 ## Under the hood
 

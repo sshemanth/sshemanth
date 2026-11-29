@@ -1,6 +1,6 @@
 # Sri Sai Hemanth Bollepalli
 
-Master of Artificial Intelligence, University of Technology Sydney
+Master of Artificial Intelligence, University of Technology Sydney<br/>
 Medical image analysis · validation under distribution shift · uncertainty quantification
 
 [ORCID](https://orcid.org/0009-0009-8684-6763) · [Email](mailto:sshemanthofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sshemanth/) · [Portfolio](https://sshemanth.github.io/my-portfolio/)
@@ -54,7 +54,7 @@ From repositories with an open licence:
 
 ## Education
 
-**Master of Artificial Intelligence** — University of Technology Sydney, 2025–present
+**Master of Artificial Intelligence** — University of Technology Sydney, 2025–present<br/>
 **B.Tech** — JNTU Kakinada, 2024
 
 ## Method notes

@@ -2,7 +2,10 @@ name: Update profile stats
 
 on:
   schedule:
+    # Two windows a day: GitHub drops scheduled crons under load, so a missed
+    # morning run is caught by the evening one. 14:17 and 02:17 UTC.
     - cron: "17 14 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
   push:
     branches: [main]

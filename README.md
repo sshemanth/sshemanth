@@ -58,8 +58,8 @@ From repositories with an open licence:
 
 ## Education
 
-**Master of Artificial Intelligence** — University of Technology Sydney, 2025–present<br/>
-**B.Tech** — JNTU Kakinada, 2024
+**Master of Artificial Intelligence** — University of Technology Sydney, 2025–2027 (expected); coursework completed<br/>
+**B.Tech in Computer Science** — JNTU Kakinada, 2024
 
 ## Method notes
 

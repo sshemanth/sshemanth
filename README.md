@@ -20,7 +20,7 @@ The question running through most of this work is narrow. When a model performs 
 
 ## Software and data
 
-1. **Bollepalli, S. S. H.** (2026). *TRUST-ADMET* (v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20997792
+1. **Bollepalli, S. S. H.** (2026). *TRUST-ADMET* [Software]. Zenodo. https://doi.org/10.5281/zenodo.20997791
 
 ## Research projects
 
@@ -40,7 +40,7 @@ Twelve findings, no expert-labelled training images. Three independent labellers
 Atrial fibrillation detection trained on PTB-XL and tested without retuning on Chapman-Shaoxing and Georgia. Six attribution methods, occlusion analysis and counterfactual edits, evaluated against a model that sees only RR intervals. The point is not the AUROC; it is whether the attribution localises to atrial activity or to rhythm regularity that a two-number baseline already captures. [Code](https://github.com/sshemanth/af-ecg-xai)
 
 **Trust-aware molecular property prediction** — TRUST-ADMET<br/>
-Six model families over fingerprints, graphs and SMILES tokens, with calibration, applicability domain, conformal prediction and uncertainty as model outputs rather than a discussion section. External AUROC exceeds 0.91 after removing 1,325 molecules overlapping the training set. Released as a CLI, FastAPI service and Gradio interface. [Code](https://github.com/sshemanth/trust-admet) · [DOI](https://doi.org/10.5281/zenodo.20997792)
+Six model families over fingerprints, graphs and SMILES tokens, with calibration, applicability domain, conformal prediction and uncertainty as model outputs rather than a discussion section. External AUROC exceeds 0.91 after removing 1,325 molecules overlapping the training set. Released as a CLI, FastAPI service and Gradio interface. [Code](https://github.com/sshemanth/trust-admet) · [DOI](https://doi.org/10.5281/zenodo.20997791)
 
 **Rare-class skin lesion diagnosis under domain shift** — multimodal-lesion-diagnosis
 <br/>
